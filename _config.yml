@@ -1,0 +1,7 @@
+title: Dreambound
+description: kirby's return to dream land recomp, player guide and mod docs
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+color_scheme: dark
+search_enabled: true
