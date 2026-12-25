@@ -10,8 +10,8 @@ Dreamkit is the modding API. Mods are plain C++, built into a `.so` (Linux) or `
 
 Two layers:
 
-- **Dreamkit** (`dreamkit.h`): heroes, enemies, items, maps, HP, input, menus. Use this
-- **wc_mod_api** (`wc_mod_api.h`): raw hooks and guest memory. It's what Dreamkit was built on
+- **Dreamkit** (`dreamkit.h`): Heroes, enemies, items, maps, HP, input, menus. Use this
+- **wc_mod_api** (`wc_mod_api.h`): Raw hooks and guest memory. It's what Dreamkit was built on
 
 ```cpp
 #include "dreamkit.h"

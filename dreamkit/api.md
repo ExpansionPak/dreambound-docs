@@ -169,9 +169,9 @@ Pass a function, and it gets called when the thing happens.
 | `OnItemPickUp` | ID, slot |
 | `OnItemDrop` | ID, slot |
 
-- `OnUpdate`: every game update while in a level
-- `OnFrame`: every frame, menus too
-- `OnMainMenu`: when the main menu opens
+- `OnUpdate`: Every game update while in a level
+- `OnFrame`: Every frame, menus too
+- `OnMainMenu`: When the main menu opens
 
 Damage events chain, so each mod gets the last one's amount. Return `0` or less to block it.
 

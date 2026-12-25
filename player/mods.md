@@ -26,11 +26,11 @@ A folder that isn't in `modlist.toml` gets skipped.
 
 | Mod | Does |
 |---|---|
-| dreamkit | Modding API, other mods may need it |
-| netplay | Online with up to 4 friends |
-| rich-presence | Discord status with the level you're in |
-| skip-strap | Skips the wrist strap screen at boot |
-| kirby-hd | HD character textures, by Cast |
+| Dreamkit | Modding API, other mods may need it |
+| Netplay | Online with up to 4 friends |
+| Rich Presence | Discord status with the level you're in |
+| Skip Strap Screen | Skips the wrist strap screen at boot |
+| HD Character Textures | Sharper character textures, by Cast |
 
 ## Repos
 

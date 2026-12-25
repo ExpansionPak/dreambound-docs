@@ -40,8 +40,8 @@ In `UserData/mods/netplay`, and kept across updates.
 |---|---|
 | `name` | Name in the lobby |
 | `online_delay` | `auto` or a frame count |
-| `slot` | LAN or manual: your player number |
-| `peers` | LAN or manual: everyone's address, same order for everyone |
-| `delay` | LAN or manual: frames of delay, 1-30 |
+| `slot` | LAN or manual: Your player number |
+| `peers` | LAN or manual: Everyone's address, same order for everyone |
+| `delay` | LAN or manual: Frames of delay, 1-30 |
 
 `slot` and `peers` together skip the lobby and connect straight up.

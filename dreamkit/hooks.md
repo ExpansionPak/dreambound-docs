@@ -18,8 +18,8 @@ bool HookAfter(uint32_t address, HookFn fn);
 ```
 
 - The address is a game function. See `dreamkit_game.h` or the game's `iuk.MAP`
-- `HookBefore`: return `false` to skip the game's function
-- `HookAfter`: runs after it, and the return value is ignored
+- `HookBefore`: Return `false` to skip the game's function
+- `HookAfter`: Runs after it, and the return value is ignored
 - `false` from `HookBefore`/`HookAfter` itself means it couldn't hook
 
 ## HookContext

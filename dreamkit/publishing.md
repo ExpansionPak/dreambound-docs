@@ -13,8 +13,8 @@ Put your mods in a GitHub repo with releases, and anyone can add it to their lau
 The launcher reads the repo's **latest release**:
 
 1. `index.toml` asset: lists every mod in the release
-2. No index: every `<id>-<version>.zip` is a mod
-3. One zip, no index: the whole release is one mod, with the version from the tag
+2. No index: Every `<id>-<version>.zip` is a mod
+3. One zip, no index: The whole release is one mod, with the version from the tag
 
 ## Zips
 

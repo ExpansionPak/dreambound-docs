@@ -35,8 +35,8 @@ const char* hook_owner(uint32_t address);
 - A pre hook returning `0` skips the original
 - `WcHookCall`: `target`, `lr`, `sp`, `args[8]` (r3-r10)
 - An ID of 0 means it was rejected
-- Rank: priority, then modlist order. Later wins
-- `WC_HOOK_YIELD`: the hook turns off while a higher-ranked mod hooks the same function, which is useful so you don't thrash other mods
+- Rank: Priority, then modlist order. Later wins
+- `WC_HOOK_YIELD`: The hook turns off while a higher-ranked mod hooks the same function, which is useful so you don't thrash other mods
 
 ## Registers
 
@@ -70,7 +70,7 @@ int input_set(int slot, const WcInput* in);
 void pump_events(void);
 ```
 
-- Deterministic mode: fixed clock, inputs latched once a frame. Netplay uses it
+- Deterministic mode: Fixed clock, inputs latched once a frame. Netplay uses it
 - Frame hooks run once a frame in deterministic mode
 - `WcInput`: Wii Remote core `buttons`, `present`, `shake`, `pointer`, `pointer_x`, `pointer_y`
 - Call `pump_events` during long waits so the window doesn't hang
@@ -87,7 +87,7 @@ uint32_t menu_add(const WcModInfo* self, const char* label, WcMenuFn fn, void* u
 
 - Exports are by name, `"modid.thing"`. Later mods replace earlier ones
 - Menu functions run on the UI thread, so queue game changes
-- Newer fields: check `api->size` before using them
+- Newer fields: Check `api->size` before using them
 
 ## Minimal Mod
 

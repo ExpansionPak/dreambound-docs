@@ -17,11 +17,11 @@ nav_order: 1
 
 The launcher walks you through it:
 
-1. **Location**: where Dreambound goes
-2. **Disc**: pick your disc image, and it checks that it's SUKE01
-3. **Mods**: asks if you want the stock mods
-4. **Install**: extracts the game and grabs the mods
-5. **Done**: hit play
+1. **Location**: Where Dreambound goes
+2. **Disc**: Pick your disc image, and it checks that it's SUKE01
+3. **Mods**: Asks if you want the stock mods
+4. **Install**: Extracts the game and grabs the mods
+5. **Done**: Hit play
 
 ## Where Stuff Lives
 
@@ -42,6 +42,6 @@ Move the folder and everything comes with it.
 
 ## Settings
 
-- Launcher: resolution, display mode, controls
+- Launcher: Resolution, display mode, controls
 - In game: F10
 - By hand: `UserData/Config.toml`, read at startup
