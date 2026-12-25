@@ -8,7 +8,7 @@ nav_order: 1
 
 ## You Need
 
-- The launcher from the releases page
+- The launcher from the [releases page](https://github.com/ExpansionPak/Dreambound/releases/latest). Get `Dreambound-windows-x64.zip` on Windows or `Dreambound-linux-x64.zip` on Linux
 - Your own copy of Kirby's Return to Dream Land, the US version (SUKE01)
 - A disc image: ISO, WBFS, RVZ, WIA, CISO or GCZ
 - Or a folder you already extracted (DolphinTool, for example)
