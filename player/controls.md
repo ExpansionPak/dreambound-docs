@@ -1,28 +1,41 @@
 ---
-title: controls
-parent: player guide
+title: Controls
+parent: Player Guide
 nav_order: 2
 ---
 
-# controls
+# Controls
 
-- any controller sdl picks up
-- up to 4 players, one controller each
-- keyboard works too
-- rebind in the launcher (controls) or in game (F10)
-- changes apply next time the game starts
+- Any controller SDL picks up
+- Up to 4 players, one controller each
+- Keyboard works too
+- Rebind in the launcher (Controls) or in game (F10)
+- Changes apply the next time the game starts
 
-## keys
+## Keyboard
 
-| key | does |
+| Key | Does |
 |---|---|
-| F10 | settings, mods menu |
-| F5 | save state |
-| F7 | load state |
+| Arrow keys | Move |
+| X | Jump (2 on the Wii Remote) |
+| Z | Inhale and attack (1) |
+| C | Shake |
+| Enter | Pause (+) |
+| Backspace or Right Shift | - |
+| A | A |
+| S | B |
 
-F5 / F7 only work with debug options on (`debug_options = true` under `[video]`)
+## Other Keys
 
-## wii remote stuff
+| Key | Does |
+|---|---|
+| F10 | Settings and mods menu |
+| F5 | Save state |
+| F7 | Load state |
 
-- shake is a button, bind it like the rest
-- pointer sensitivity is in F10
+F5 and F7 only work with debug options on (`debug_options = true` under `[video]`).
+
+## Wii Remote Stuff
+
+- Shake is a button, so bind it like the rest
+- Pointer sensitivity is in F10

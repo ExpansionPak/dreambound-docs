@@ -1,50 +1,50 @@
 ---
-title: mods
-parent: player guide
+title: Mods
+parent: Player Guide
 nav_order: 3
 ---
 
-# mods
+# Mods
 
-mods live in `UserData/mods`, one folder each. the game loads mods before starting
+Mods live in `UserData/mods`, one folder each. The game loads mods before starting.
 
-## turning them on and off
+## Turning Them On and Off
 
-- launcher, mods tab
-- order matters, later mods win when two touch the same thing
-- the game reads `modlist.toml`, the launcher writes it
+- Use the Mods tab in the launcher
+- Order matters. Later mods win when two touch the same thing
+- The game reads `modlist.toml`, and the launcher writes it
 
 ```toml
 [[mod]]
-id = "stage-warp"
+id = "netplay"
 enabled = true
 ```
 
-a folder that isn't in `modlist.toml` gets skipped
+A folder that isn't in `modlist.toml` gets skipped.
 
-## stock mods
+## Stock Mods
 
-| mod | does |
+| Mod | Does |
 |---|---|
-| dreamkit | modding api, other mods may need it |
-| netplay | online with up to 4 friends |
-| rich-presence | discord status with the level you're in |
-| stage-warp | warp to any room from F10 > mods |
-| kirby-hd | hd character textures, by cast |
+| dreamkit | Modding API, other mods may need it |
+| netplay | Online with up to 4 friends |
+| rich-presence | Discord status with the level you're in |
+| skip-strap | Skips the wrist strap screen at boot |
+| kirby-hd | HD character textures, by Cast |
 
-## repos
+## Repos
 
-- launcher keeps a list of github repos to pull mods from, stock repo should be in there already
-- add one from mods > get mods
-- each repo's latest release gets checked on start
-- new version → "mod updates available" banner, one click to update
-- files a mod marks as `keep` survive updates (your warp.txt, netplay.txt etc)
+- The launcher keeps a list of GitHub repos to pull mods from. The stock repo should be in there already
+- Add one from Mods > Get mods
+- Each repo's latest release gets checked on start
+- A new version shows a "Mod updates available" banner. It takes one click to update
+- Files a mod marks as `keep` survive updates (your `netplay.txt`, for example)
 
-## texture packs
+## Texture Packs
 
-dolphin style, `tex1_<w>x<h>_<hash>_..._<format>.png` in a mod's `textures/` folder
+Dolphin style, `tex1_<w>x<h>_<hash>_..._<format>.png` in a mod's `textures/` folder.
 
-## riivolution
+## Riivolution
 
-- file patches from riivolution xmls work
-- code patches (`<memory>`) don't, the game refuses to start and tells you which mod
+- File patches from Riivolution XMLs work
+- Code patches (`<memory>`) don't. The game refuses to start and tells you which mod

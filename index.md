@@ -1,14 +1,14 @@
 ---
-title: home
+title: Home
 layout: home
 nav_order: 1
 ---
 
 # Dreambound
 
-static recomp of kirby's return to dream land (wii), runs on linux and windows. the game's powerpc code is translated to c++ ahead of time, no emulator
+Static recomp of Kirby's Return to Dream Land (Wii) that runs on Linux and Windows. The game's PowerPC code is translated to C++ ahead of time, so there's no emulator.
 
-- [player guide](player/): install, controls, mods, netplay
-- [dreamkit](dreamkit/): writing mods
+- [Player Guide](player/): install, controls, mods and Netplay
+- [Dreamkit](dreamkit/): writing mods
 
-you need your own copy of the game, us version (SUKE01). nothing from the game ships with dreambound
+You need your own copy of the game, the US version (SUKE01).

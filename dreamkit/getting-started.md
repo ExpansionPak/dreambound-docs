@@ -1,14 +1,14 @@
 ---
-title: getting started
-parent: dreamkit
+title: Getting Started
+parent: Dreamkit
 nav_order: 1
 ---
 
-# getting started
+# Getting Started
 
-this rundown of the modding api assumes you already know how to use c++ and are comfortable writing it
+This rundown of the modding API assumes you already know how to use C++ and are comfortable writing it.
 
-## layout
+## Layout
 
 ```
 my-mod/
@@ -22,19 +22,19 @@ my-mod/
   textures/     optional, texture pack
 ```
 
-## the sdk
+## The SDK
 
-grab `dreamkit/sdk` from the mods repo:
+Grab `dreamkit/sdk` from the mods repo:
 
-| file | what |
+| File | What |
 |---|---|
-| `dreamkit.h` | the api |
-| `dreamkit_hooks.h` | raw hooks + memory |
-| `dreamkit_game.h` | game addresses |
-| `dreamkit_mod.cpp` | compile this into your mod |
-| `wc_mod_api.h` | runtime api |
+| `dreamkit.h` | The API |
+| `dreamkit_hooks.h` | Raw hooks and memory |
+| `dreamkit_game.h` | Game addresses |
+| `dreamkit_mod.cpp` | Compile this into your mod |
+| `wc_mod_api.h` | Runtime API |
 
-## code
+## Code
 
 ```cpp
 #include "dreamkit.h"
@@ -50,11 +50,11 @@ void ModMain() {
 }
 ```
 
-`ModMain` runs once, after every mod is loaded. set up your events there
+`ModMain` runs once, after every mod is loaded. Set up your events there.
 
-## build
+## Build
 
-c++20, `dreamkit_mod.cpp` compiles in with your code
+Use C++20. `dreamkit_mod.cpp` compiles in with your code.
 
 ```sh
 sdk=path/to/dreamkit/sdk
@@ -73,7 +73,7 @@ x86_64-w64-mingw32-clang++ $flags -static -o my-mod.dll my-mod.cpp $sdk/dreamkit
 id = "my-mod"
 name = "My Mod"
 version = "0.1.0"
-description = "does a thing. needs dreamkit" # important that you specify it needs dreamkit, because not all people have base mods
+description = "Does a thing. Needs Dreamkit." # important that you specify it needs dreamkit, because not all people have base mods
 game = "SUKE01"
 
 [code]
@@ -81,8 +81,8 @@ linux = "code/my-mod.so"
 windows = "code/my-mod.dll"
 ```
 
-## run it
+## Run It
 
-1. copy the folder into `UserData/mods`
-2. turn it on in the launcher, dreamkit too
-3. play, `Log` lines show up in `console.log`
+1. Copy the folder into `UserData/mods`
+2. Turn it on in the launcher, and Dreamkit too
+3. Play. `Log` lines show up in `console.log`

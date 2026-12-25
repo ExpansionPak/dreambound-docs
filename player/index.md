@@ -1,15 +1,15 @@
 ---
-title: player guide
+title: Player Guide
 has_children: true
 nav_order: 2
 ---
 
-# player guide
+# Player Guide
 
-getting the game running, setting it up, playing with mods and online
+Getting the game running, setting it up, and playing with mods and online.
 
-- [install](install.html)
-- [controls](controls.html)
-- [mods](mods.html)
-- [netplay](netplay.html)
-- [troubleshooting](troubleshooting.html)
+- [Install](install.html)
+- [Controls](controls.html)
+- [Mods](mods.html)
+- [Netplay](netplay.html)
+- [Troubleshooting](troubleshooting.html)

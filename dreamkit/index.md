@@ -1,17 +1,17 @@
 ---
-title: dreamkit
+title: Dreamkit
 has_children: true
 nav_order: 3
 ---
 
-# dreamkit
+# Dreamkit
 
-dreamkit is the modding api. mods are plain c++, built into a .so (linux) / .dll (windows), dreambound loads them before the game starts
+Dreamkit is the modding API. Mods are plain C++, built into a `.so` (Linux) or `.dll` (Windows). Dreambound loads them before the game starts.
 
-two layers:
+Two layers:
 
-- **dreamkit** (`dreamkit.h`): heroes, enemies, items, maps, hp, input, menus. use this
-- **wc_mod_api** (`wc_mod_api.h`): raw hooks and guest memory, what dreamkit was built on
+- **Dreamkit** (`dreamkit.h`): heroes, enemies, items, maps, HP, input, menus. Use this
+- **wc_mod_api** (`wc_mod_api.h`): raw hooks and guest memory. It's what Dreamkit was built on
 
 ```cpp
 #include "dreamkit.h"
@@ -28,9 +28,9 @@ void ModMain() {
 }
 ```
 
-- [getting started](getting-started.html)
+- [Getting Started](getting-started.html)
 - [mod.toml](mod-toml.html)
-- [dreamkit api](api.html)
-- [raw hooks](hooks.html)
+- [Dreamkit API](api.html)
+- [Raw Hooks](hooks.html)
 - [wc_mod_api](wc-mod-api.html)
-- [publishing](publishing.html)
+- [Publishing](publishing.html)

@@ -1,42 +1,47 @@
 ---
-title: netplay
-parent: player guide
+title: Netplay
+parent: Player Guide
 nav_order: 4
 ---
 
-# netplay
+# Netplay
 
-up to 4 players online, p2p lockstep. needs the netplay mod on to work, obviously
+Up to 4 players online, using peer to peer lockstep. Needs the Netplay mod on to work, obviously.
 
-## playing
+## Playing
 
-1. main menu → **online**
-2. one person **host game**, gets a room code
-3. everyone else **join game**, pick the room
-4. once everyone's in, host hits **start game**
-5. the game restarts into online mode, host's save gets sent to everyone
+1. From the main menu, pick **Online**
+2. One person picks **Host Game** and gets a room code
+3. Everyone else picks **Join Game** and then the room
+4. Once everyone's in, the host hits **Start Game**
+5. The game restarts into online mode, and the host's save gets sent to everyone
 
-## lag
+## Good to Know
 
-- input delay is picked for you from the worst ping in the room
-- everyone gets the same delay
-- can't connect direct → goes through a relay after a few seconds of suffering
+- Online is peer to peer, so players in a room can see each other's IP address. Play with people you trust
+- Everyone needs the same version of the game and of Netplay
+- Everyone plays with the host's mods. Missing ones are sent over and deleted afterwards
 
-## while online
+## Lag
 
-- stage warp is off
-- if someone drops, you get "a communication error has occurred". kind of blanket though i will admit
+- Input delay is picked for you from the worst ping in the room
+- Everyone gets the same delay
+- If you can't connect directly, it goes through a relay after a few seconds of suffering
+
+## While Online
+
+- If someone drops, you get "A communication error has occurred." Kind of blanket though, I will admit
 
 ## netplay.txt
 
-in `UserData/mods/netplay`, kept across updates
+In `UserData/mods/netplay`, and kept across updates.
 
-| key | what |
+| Key | What |
 |---|---|
-| `name` | name in the lobby |
+| `name` | Name in the lobby |
 | `online_delay` | `auto` or a frame count |
-| `slot` | lan/manual: your player number |
-| `peers` | lan/manual: everyone's address, same order for everyone |
-| `delay` | lan/manual: frames of delay, 1-30 |
+| `slot` | LAN or manual: your player number |
+| `peers` | LAN or manual: everyone's address, same order for everyone |
+| `delay` | LAN or manual: frames of delay, 1-30 |
 
-`slot` + `peers` skips the lobby and connects straight up
+`slot` and `peers` together skip the lobby and connect straight up.

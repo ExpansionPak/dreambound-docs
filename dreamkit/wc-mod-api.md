@@ -1,14 +1,14 @@
 ---
 title: wc_mod_api
-parent: dreamkit
+parent: Dreamkit
 nav_order: 5
 ---
 
 # wc_mod_api
 
-the runtime's c api, `wc_mod_api.h`. dreamkit was built on it. use it for a mod without dreamkit, or from c
+The runtime's C API, `wc_mod_api.h`. Dreamkit was built on it. Use it for a mod without Dreamkit, or from C.
 
-## entry points
+## Entry Points
 
 ```c
 WC_MOD_EXPORT int wc_mod_init(const WcModApi* api, const WcModInfo* info);   // required, 0 = ok
@@ -16,11 +16,11 @@ WC_MOD_EXPORT void wc_mod_ready(void);   // optional, after every mod's init
 WC_MOD_EXPORT void wc_mod_exit(void);    // optional, window close
 ```
 
-- check `api->version` and `api->size` first
-- `info`: `id`, `version`, `root` (your folder, utf-8), `game_id`
-- imports from other mods resolve in `wc_mod_ready`, not `wc_mod_init`
+- Check `api->version` and `api->size` first
+- `info`: `id`, `version`, `root` (your folder, UTF-8), `game_id`
+- Imports from other mods resolve in `wc_mod_ready`, not `wc_mod_init`
 
-## hooks
+## Hooks
 
 ```c
 uint32_t hook_add(uint32_t address, int kind, WcHookFn fn, void* user, int32_t priority);
@@ -32,13 +32,13 @@ const char* hook_owner(uint32_t address);
 ```
 
 - `kind`: `WC_HOOK_PRE` / `WC_HOOK_POST`
-- pre hook returning `0` skips the original
+- A pre hook returning `0` skips the original
 - `WcHookCall`: `target`, `lr`, `sp`, `args[8]` (r3-r10)
-- 0 id = rejected
-- rank: priority, then modlist order, later wins
-- `WC_HOOK_YIELD`: hook turns off while a higher ranked mod hooks the same function, useful as to not thrash other mods
+- An ID of 0 means it was rejected
+- Rank: priority, then modlist order. Later wins
+- `WC_HOOK_YIELD`: the hook turns off while a higher-ranked mod hooks the same function, which is useful so you don't thrash other mods
 
-## registers
+## Registers
 
 ```c
 uint32_t gpr_get(WcCpu* cpu, int index);
@@ -48,9 +48,9 @@ void fpr_set(WcCpu* cpu, int index, double value);
 uint32_t call_guest(WcCpu* cpu, uint32_t address, const uint32_t* args, int count);
 ```
 
-`call_guest` runs game code from inside a hook, args go to r3.., registers come back after
+`call_guest` runs game code from inside a hook. Args go to r3 and up, and registers come back after.
 
-## memory
+## Memory
 
 ```c
 int read8(uint32_t address, uint8_t* out);     // also read16, read32, readf32
@@ -58,9 +58,9 @@ int write8(uint32_t address, uint8_t value);   // also write16, write32, writef3
 const uint8_t* host_pointer(uint32_t address);
 ```
 
-0 / null = unmapped
+0 or null means unmapped.
 
-## input and frames
+## Input and Frames
 
 ```c
 int deterministic_enable(void);               // init only
@@ -70,12 +70,12 @@ int input_set(int slot, const WcInput* in);
 void pump_events(void);
 ```
 
-- deterministic mode: fixed clock, inputs latched once a frame. netplay uses it
-- frame hooks run once a frame in deterministic mode
-- `WcInput`: wiimote core `buttons`, `present`, `shake`, `pointer`, `pointer_x`, `pointer_y`
-- `pump_events` during long waits so the window doesn't hang
+- Deterministic mode: fixed clock, inputs latched once a frame. Netplay uses it
+- Frame hooks run once a frame in deterministic mode
+- `WcInput`: Wii Remote core `buttons`, `present`, `shake`, `pointer`, `pointer_x`, `pointer_y`
+- Call `pump_events` during long waits so the window doesn't hang
 
-## everything else
+## Everything Else
 
 ```c
 void log(const char* mod_id, const char* message);
@@ -85,11 +85,11 @@ void* import_fn(const char* name);               // null = nobody exports it
 uint32_t menu_add(const WcModInfo* self, const char* label, WcMenuFn fn, void* user);
 ```
 
-- exports are by name, `"modid.thing"`, later mods replace earlier ones
-- menu fns run on the ui thread, queue game changes
-- newer fields: check `api->size` before using them
+- Exports are by name, `"modid.thing"`. Later mods replace earlier ones
+- Menu functions run on the UI thread, so queue game changes
+- Newer fields: check `api->size` before using them
 
-## minimal mod
+## Minimal Mod
 
 ```c
 #include "wc_mod_api.h"

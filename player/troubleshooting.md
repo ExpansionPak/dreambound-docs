@@ -1,29 +1,29 @@
 ---
-title: troubleshooting
-parent: player guide
+title: Troubleshooting
+parent: Player Guide
 nav_order: 5
 ---
 
-# troubleshooting
+# Troubleshooting
 
-## logs
+## Logs
 
-`UserData/Logs/<run>/console.log`, one folder per run, old ones get cleared after 4 days
+`UserData/Logs/<run>/console.log`, with one folder per run. Old ones get cleared after 4 days.
 
-grab it when reporting a bug
+Grab it when reporting a bug.
 
-## common stuff
+## Common Stuff
 
-**"one or more of your mods contain a code mod"**
-a mod has riivolution code patches, those can't run. turn it off
+**"One or more of your mods contain a code mod"**
+A mod has Riivolution code patches, and those can't run. Turn it off.
 
-**disc not accepted**
-has to be the us version, SUKE01. pal and jp won't work
+**Disc not accepted**
+Has to be the US version, SUKE01. PAL and JP won't work.
 
-**a mod isn't doing anything**
-- is it on in the launcher
-- check the log for `skipped`: wrong game, missing a mod it needs, or a conflict
-- mods that say "needs dreamkit" need dreamkit on too
+**A mod isn't doing anything**
+- Is it on in the launcher?
+- Check the log for `skipped`: wrong game, missing a mod it needs, or a conflict
+- Mods that say "Needs Dreamkit" need Dreamkit on too
 
-**stuttering at first**
-shaders build the first time you see something, goes away after
+**Stuttering at first**
+Shaders build the first time you see something. It goes away after.

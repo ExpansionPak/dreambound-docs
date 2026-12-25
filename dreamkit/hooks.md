@@ -1,14 +1,14 @@
 ---
-title: raw hooks
-parent: dreamkit
+title: Raw Hooks
+parent: Dreamkit
 nav_order: 4
 ---
 
-# raw hooks
+# Raw Hooks
 
-for stuff dreamkit doesn't cover yet. `#include "dreamkit_hooks.h"`
+For stuff Dreamkit doesn't cover yet. Use `#include "dreamkit_hooks.h"`.
 
-## hooking
+## Hooking
 
 ```cpp
 using HookFn = bool (*)(HookContext& hook);
@@ -17,10 +17,10 @@ bool HookBefore(uint32_t address, HookFn fn);
 bool HookAfter(uint32_t address, HookFn fn);
 ```
 
-- address is a game function, see `dreamkit_game.h` or the game's `iuk.MAP`
+- The address is a game function. See `dreamkit_game.h` or the game's `iuk.MAP`
 - `HookBefore`: return `false` to skip the game's function
-- `HookAfter`: runs after it, return value ignored
-- `false` from `HookBefore`/`HookAfter` itself = couldn't hook
+- `HookAfter`: runs after it, and the return value is ignored
+- `false` from `HookBefore`/`HookAfter` itself means it couldn't hook
 
 ## HookContext
 
@@ -32,7 +32,7 @@ void SetFloatArg(int index, double value);
 uint32_t Call(uint32_t function, std::initializer_list<uint32_t> args = {});
 ```
 
-`Arg(0)` on a member function is `this`. `Call` runs another game function, only inside a hook
+`Arg(0)` on a member function is `this`. `Call` runs another game function, but only inside a hook.
 
 ```cpp
 bool BeforeChangeState(HookContext& hook) {
@@ -45,9 +45,9 @@ void ModMain() {
 }
 ```
 
-## memory
+## Memory
 
-game memory, big endian handled for you
+Game memory, with big endian handled for you.
 
 ```cpp
 uint8_t Read8(uint32_t address);

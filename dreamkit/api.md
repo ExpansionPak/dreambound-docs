@@ -1,16 +1,16 @@
 ---
-title: dreamkit api
-parent: dreamkit
+title: Dreamkit API
+parent: Dreamkit
 nav_order: 3
 ---
 
-# dreamkit api
+# Dreamkit API
 
-everything is in `namespace Dk`, from `dreamkit.h`
+Everything is in `namespace Dk`, from `dreamkit.h`.
 
-slots are hero slots, `0` to `MaxHeroes - 1` (8). ids are enemy / item ids, up to 128 each
+Slots are hero slots, `0` to `MaxHeroes - 1` (8). IDs are enemy or item IDs, up to 128 each.
 
-## basics
+## Basics
 
 ```cpp
 void Log(const char* format, ...);   // printf style, goes to console.log
@@ -19,9 +19,9 @@ void Export(const char* name, void* thing);
 void* Import(const char* name);
 ```
 
-`Export` / `Import` share stuff between mods by name, like `"mymod.thing"`
+`Export` and `Import` share stuff between mods by name, like `"mymod.thing"`.
 
-## heroes
+## Heroes
 
 ```cpp
 bool HeroExists(int slot);
@@ -34,11 +34,11 @@ void SetPosition(int slot, Vec3 position);
 Vec3 Velocity(int slot);
 ```
 
-`Kind`: `KirbyPink`, `KirbyYellow`, `KirbyBlue`, `KirbyGreen`, `MetaKnight`, `Dedede`, `WaddleDee`
+`Kind`: `KirbyPink`, `KirbyYellow`, `KirbyBlue`, `KirbyGreen`, `MetaKnight`, `Dedede`, `WaddleDee`.
 
-## movement
+## Movement
 
-global multipliers, `1.0` is normal
+Global multipliers, `1.0` is normal.
 
 ```cpp
 float Speed();
@@ -47,9 +47,9 @@ float Jump();
 void SetJump(float multiplier);
 ```
 
-## actions
+## Actions
 
-what a hero is doing right now
+What a hero is doing right now.
 
 ```cpp
 const char* Action(int slot);
@@ -57,7 +57,7 @@ int ActionCount();
 const char* ActionName(int index);
 ```
 
-## abilities
+## Abilities
 
 ```cpp
 Ability CurrentAbility(int slot);
@@ -65,9 +65,9 @@ const char* AbilityName(Ability ability);
 void SetAbility(int slot, Ability ability);
 ```
 
-`Ability`: `None`, `Sword`, `Cutter`, `Leaf`, `Whip`, `Fire`, `Needle`, `Beam`, `Spark`, `Stone`, `Sleep`, `Parasol`, `Water`, `HighJump`, `Tornado`, `Bomb`, `Spear`, `Hammer`, `Ice`, `Wing`, `Ninja`, `Fighter`, `Crash`, `Mike`, `Landia`, `UltraSword`, `MonsterFlame`, `FlareBeam`, `GrandHammer`, `SnowBowl`, `Meta`, `Dedede`, `Dee`
+`Ability`: `None`, `Sword`, `Cutter`, `Leaf`, `Whip`, `Fire`, `Needle`, `Beam`, `Spark`, `Stone`, `Sleep`, `Parasol`, `Water`, `HighJump`, `Tornado`, `Bomb`, `Spear`, `Hammer`, `Ice`, `Wing`, `Ninja`, `Fighter`, `Crash`, `Mike`, `Landia`, `UltraSword`, `MonsterFlame`, `FlareBeam`, `GrandHammer`, `SnowBowl`, `Meta`, `Dedede`, `Dee`.
 
-## health
+## Health
 
 ```cpp
 int Hp(int slot);
@@ -76,20 +76,20 @@ void SetHp(int slot, int hp);
 void Damage(int slot, int amount);
 ```
 
-## input
+## Input
 
 ```cpp
 uint32_t ButtonsHeld(int slot);
 uint32_t ButtonsPressed(int slot);
 ```
 
-`Button::Up`, `Down`, `Left`, `Right`, `One`, `Two`, `A`, `B`, `Minus`
+`Button::Up`, `Down`, `Left`, `Right`, `One`, `Two`, `A`, `B`, `Minus`.
 
 ```cpp
 if (ButtonsPressed(0) & Button::Minus) Log("minus");
 ```
 
-## maps
+## Maps
 
 ```cpp
 int MapCount();
@@ -101,9 +101,9 @@ bool Warp(int map, int entrance = 0);
 int WarpPending();                 // -1 = none
 ```
 
-warping from a menu waits for the next level load
+Warping from a menu waits for the next level load.
 
-## enemies
+## Enemies
 
 ```cpp
 bool EnemyExists(int id);
@@ -124,9 +124,9 @@ void SetEnemyHp(int id, int hp);
 void DefeatEnemy(int id);
 ```
 
-`EnemyName` is the english name, `EnemyGameName` is the game's internal one
+`EnemyName` is the English name, `EnemyGameName` is the game's internal one.
 
-## items
+## Items
 
 ```cpp
 bool ItemExists(int id);
@@ -142,38 +142,38 @@ int ItemHolder(int id);            // slot, -1 = nobody
 void RemoveItem(int id);
 ```
 
-## events
+## Events
 
-pass a function, it gets called when the thing happens
+Pass a function, and it gets called when the thing happens.
 
-| event | args |
+| Event | Args |
 |---|---|
-| `OnSpawn` | slot |
-| `OnDespawn` | slot |
-| `OnAction` | slot, action, previous |
-| `OnAbility` | slot, ability, previous |
-| `OnHp` | slot, hp, previous |
-| `OnDamage` | slot, amount → return the new amount |
-| `OnMap` | map, previous |
+| `OnSpawn` | Slot |
+| `OnDespawn` | Slot |
+| `OnAction` | Slot, action, previous |
+| `OnAbility` | Slot, ability, previous |
+| `OnHp` | Slot, HP, previous |
+| `OnDamage` | Slot, amount. Return the new amount |
+| `OnMap` | Map, previous |
 | `OnUpdate` | – |
 | `OnFrame` | – |
 | `OnMainMenu` | – |
-| `OnEnemySpawn` | id |
-| `OnEnemyDespawn` | id |
-| `OnEnemyAction` | id, action, previous |
-| `OnEnemyDamage` | id, amount → return the new amount |
-| `OnEnemyDefeat` | id |
-| `OnItemSpawn` | id |
-| `OnItemDespawn` | id |
-| `OnItemCollect` | id, slot |
-| `OnItemPickUp` | id, slot |
-| `OnItemDrop` | id, slot |
+| `OnEnemySpawn` | ID |
+| `OnEnemyDespawn` | ID |
+| `OnEnemyAction` | ID, action, previous |
+| `OnEnemyDamage` | ID, amount. Return the new amount |
+| `OnEnemyDefeat` | ID |
+| `OnItemSpawn` | ID |
+| `OnItemDespawn` | ID |
+| `OnItemCollect` | ID, slot |
+| `OnItemPickUp` | ID, slot |
+| `OnItemDrop` | ID, slot |
 
 - `OnUpdate`: every game update while in a level
 - `OnFrame`: every frame, menus too
-- `OnMainMenu`: main menu opens
+- `OnMainMenu`: when the main menu opens
 
-damage events chain, each mod gets the last one's amount. return `0` or less to block it
+Damage events chain, so each mod gets the last one's amount. Return `0` or less to block it.
 
 ```cpp
 int NoDamage(int slot, int amount) { return 0; }
@@ -183,7 +183,7 @@ void ModMain() {
 }
 ```
 
-## discord
+## Discord
 
 ```cpp
 struct Presence {
@@ -199,17 +199,17 @@ void SetPresence(const Presence& presence);
 void ClearPresence();               // back to the default
 ```
 
-null / 0 fields keep what dreambound shows
+Null or 0 fields keep what Dreambound shows.
 
-## menus
+## Menus
 
-adds an entry under F10 > mods. `draw` runs every frame while it's open
+Adds an entry under F10 > Mods. `draw` runs every frame while it's open.
 
 ```cpp
 void AddMenu(const char* label, void (*draw)());
 ```
 
-inside `draw`, use `Dk::Ui`:
+Inside `draw`, use `Dk::Ui`:
 
 ```cpp
 void Text(const char* format, ...);
@@ -230,7 +230,7 @@ void PushId(int id);
 void PopId();
 ```
 
-`true` = clicked / changed
+`true` means clicked or changed.
 
 ```cpp
 bool g_moon = false;
@@ -245,4 +245,4 @@ void ModMain() {
 }
 ```
 
-menus run on the ui thread, keep game changes small
+Menus run on the UI thread, so keep game changes small.

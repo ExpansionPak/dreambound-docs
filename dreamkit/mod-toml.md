@@ -1,38 +1,38 @@
 ---
 title: mod.toml
-parent: dreamkit
+parent: Dreamkit
 nav_order: 2
 ---
 
 # mod.toml
 
-every mod folder needs one
+Every mod folder needs one.
 
 ```toml
-id = "stage-warp"
-name = "Stage Warp"
+id = "my-mod"
+name = "My Mod"
 version = "0.2.0"
-description = "Warp to any room from F10 > Mods > Stage Warp. Needs Dreamkit."
+description = "Does a thing. Needs Dreamkit."
 game = "SUKE01"
-keep = ["warp.txt"]
+keep = ["my-mod.txt"]
 depends = ["dreamkit"]
 
 [code]
-linux = "code/stage-warp.so"
-windows = "code/stage-warp.dll"
+linux = "code/my-mod.so"
+windows = "code/my-mod.dll"
 ```
 
-| key | what |
+| Key | What |
 |---|---|
-| `id` | required. same as the folder name |
-| `name` | shown in the launcher, defaults to id |
-| `version` | used for update checks |
-| `description` | shown in the launcher |
-| `game` | `SUKE01`. a mod for a different game gets skipped |
-| `depends` | ids that have to be on too, else skipped |
-| `conflicts` | ids that can't be on at the same time |
-| `keep` | files updates leave alone (user config) |
-| `default_enabled` | on after install, default `true` |
-| `[code]` | library per os: `linux`, `windows` |
+| `id` | Required. Same as the folder name |
+| `name` | Shown in the launcher, defaults to `id` |
+| `version` | Used for update checks |
+| `description` | Shown in the launcher |
+| `game` | `SUKE01`. A mod for a different game gets skipped |
+| `depends` | IDs that have to be on too, or the mod gets skipped |
+| `conflicts` | IDs that can't be on at the same time |
+| `keep` | Files updates leave alone (user config) |
+| `default_enabled` | On after install, default `true` |
+| `[code]` | Library per OS: `linux`, `windows` |
 
-no `[code]` = file / texture only mod
+No `[code]` means the mod only has files or textures.

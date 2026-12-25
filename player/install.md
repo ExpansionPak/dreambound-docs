@@ -1,31 +1,31 @@
 ---
-title: install
-parent: player guide
+title: Install
+parent: Player Guide
 nav_order: 1
 ---
 
-# install
+# Install
 
-## you need
+## You Need
 
-- the launcher from the releases page
-- your own copy of kirby's return to dream land, us version (SUKE01)
-- disc image: iso, wbfs, rvz, wia, ciso or gcz
-- or a folder you already extracted (DolphinTool, for example)
+- The launcher from the releases page
+- Your own copy of Kirby's Return to Dream Land, the US version (SUKE01)
+- A disc image: ISO, WBFS, RVZ, WIA, CISO or GCZ
+- Or a folder you already extracted (DolphinTool, for example)
 
-## first run
+## First Run
 
-the launcher walks you through it:
+The launcher walks you through it:
 
-1. **location**: where dreambound goes
-2. **disc**: pick your disc image, it check that it's SUKE01
-3. **mods**: asks if you want the stock mods
-4. **install**: extracts the game, grabs the mods
-5. **done**: hit play
+1. **Location**: where Dreambound goes
+2. **Disc**: pick your disc image, and it checks that it's SUKE01
+3. **Mods**: asks if you want the stock mods
+4. **Install**: extracts the game and grabs the mods
+5. **Done**: hit play
 
-## where stuff lives
+## Where Stuff Lives
 
-everything stays in the install folder, `portable.txt` marks it
+Everything stays in the install folder, which `portable.txt` marks.
 
 ```
 <install>/
@@ -38,10 +38,10 @@ everything stays in the install folder, `portable.txt` marks it
     Logs/               one folder per run
 ```
 
-move the folder and everything comes with it
+Move the folder and everything comes with it.
 
-## settings
+## Settings
 
-- launcher: resolution, display mode, controls
-- in game: F10
-- by hand: `UserData/Config.toml`, read at startup
+- Launcher: resolution, display mode, controls
+- In game: F10
+- By hand: `UserData/Config.toml`, read at startup

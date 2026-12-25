@@ -1,51 +1,51 @@
 ---
-title: publishing
-parent: dreamkit
+title: Publishing
+parent: Dreamkit
 nav_order: 6
 ---
 
-# publishing
+# Publishing
 
-put your mods in a github repo with releases, anyone can add it to their launcher
+Put your mods in a GitHub repo with releases, and anyone can add it to their launcher.
 
-## the release
+## The Release
 
-the launcher reads the repo's **latest release**:
+The launcher reads the repo's **latest release**:
 
 1. `index.toml` asset: lists every mod in the release
-2. no index: every `<id>-<version>.zip` is a mod
-3. one zip, no index: the whole release is one mod, version from the tag
+2. No index: every `<id>-<version>.zip` is a mod
+3. One zip, no index: the whole release is one mod, with the version from the tag
 
-## zips
+## Zips
 
-mod folder at the top:
+Mod folder at the top:
 
 ```
-stage-warp-0.2.0.zip
-  stage-warp/
+my-mod-0.2.0.zip
+  my-mod/
     mod.toml
-    code/stage-warp.so
-    code/stage-warp.dll
+    code/my-mod.so
+    code/my-mod.dll
 ```
 
-ship both the .so and the .dll (.dylib later when we support macos, revisit this page)
+Ship both the `.so` and the `.dll` (`.dylib` later when we support macOS, so revisit this page).
 
 ## index.toml
 
 ```toml
 [[mod]]
-id = "stage-warp"
-name = "Stage Warp"
+id = "my-mod"
+name = "My Mod"
 version = "0.2.0"
-description = "Warp to any room from F10 > Mods > Stage Warp. Needs Dreamkit."
-asset = "stage-warp-0.2.0.zip"
+description = "Does a thing. Needs Dreamkit."
+asset = "my-mod-0.2.0.zip"
 ```
 
-`id`, `version` and `asset` are required
+`id`, `version` and `asset` are required.
 
-## updates
+## Updates
 
-- bump `version` in mod.toml and index.toml, make a new release
-- launchers see it next start, show the update banner
-- `keep` files in mod.toml survive the update
-- several mods in one repo? one release with every zip + index.toml, swap assets for updates
+- Bump `version` in `mod.toml` and `index.toml`, then make a new release
+- Launchers see it on the next start and show the update banner
+- `keep` files in `mod.toml` survive the update
+- Several mods in one repo? One release with every zip and `index.toml`, then swap assets for updates
